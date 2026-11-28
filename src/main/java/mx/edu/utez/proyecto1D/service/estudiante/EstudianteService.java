@@ -106,7 +106,7 @@ public class EstudianteService {
     private List<Long> generacionesDeCarrera(Long idCarrera) {
         return generacionRepository.findAll().stream()
                 .filter(g -> g.getCarrera() != null && idCarrera.equals(g.getCarrera().getId()))
-                .map(Generacion::getId_generacion)
+                .map(Generacion::getId)
                 .toList();
     }
 
