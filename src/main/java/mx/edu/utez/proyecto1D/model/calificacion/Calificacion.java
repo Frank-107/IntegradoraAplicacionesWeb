@@ -6,44 +6,32 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import mx.edu.utez.proyecto1D.model.estudiante.Estudiante;
-import mx.edu.utez.proyecto1D.model.profesor.Profesor;
-import mx.edu.utez.proyecto1D.model.unidad.Unidad;
+import mx.edu.utez.proyecto1D.model.materia.Materia;
 
-@Table(name = "calificacion")
+@Table(name = "calificacion",
+        uniqueConstraints = @UniqueConstraint(columnNames = {"estudiante_id", "materia_id", "unidad"}))
 @Entity
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 public class Calificacion {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id_calificacion;
+    private Long id;
 
-    @Column(nullable = false, length = 10)
-    private String matricula;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "estudiante_id", nullable = false)
+    private Estudiante estudiante;
 
-    @Column(nullable = false, length = 50)
-    private String nombre;
-
-    @Column(nullable = false, length = 50)
-    private String apellido;
-
-    @Column(length = 10)
-    private String telefono;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "materia_id", nullable = false)
+    private Materia materia;
 
     @Column(nullable = false)
-    private boolean estado = true;
+    private Integer unidad;
 
-    @ManyToOne
-    @JoinColumn(name = "id_profesor_fk", nullable = false)
-    private Profesor profesor;
-
-    @ManyToOne
-    @JoinColumn(name = "id_unidad_fk", nullable = false)
-    private Unidad unidad;
-
-    @ManyToOne
-    @JoinColumn(name = "id_estudiante_fk", nullable = false)
-    private Estudiante estudiante;
+    @Column(nullable = false)
+    private Double valor;
 }

@@ -1,6 +1,5 @@
 package mx.edu.utez.proyecto1D.model.estudiante;
 
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -21,15 +20,24 @@ public class Estudiante {
     @Column(nullable = false, length = 50)
     private String nombre;
 
-    @Column(nullable = false, length =10 )
+    @Column(nullable = false, length = 10)
     private String matricula;
+
     @Column(nullable = false, length = 50)
     private String apellidoPaterno;
 
     @Column(length = 50)
     private String apellidoMaterno;
 
-    @Column(nullable = false)
-    private boolean estado = true;
+    @Column(length = 100)
+    private String contacto;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 10)
+    private EstadoEstudiante estado = EstadoEstudiante.ACTIVO;
+    @ManyToOne
+    @JoinColumn(name = "id_grupo")
+    private Grupo grupo;
 
 }
+
