@@ -22,21 +22,19 @@ public class CarreraController {
         this.carreraService = carreraService;
     }
 
-    // 1. Obtener todas las carreras (GET /carrera)
-    @GetMapping
-    public ResponseEntity<List<Carrera>> getAll() {
-        List<Carrera> carreras = carreraService.findAll();
-        return new ResponseEntity<>(carreras, HttpStatus.OK);
-    }
 
-    // 2. Obtener una carrera por ID (GET /carrera/{id})
+
+
+
+    @GetMapping
+    public ResponseEntity<List<Carrera>> getAll(){
+
+        return ResponseEntity.status(200).body(carreraService.findAll());
+    }
     @GetMapping("/{id}")
-    public ResponseEntity<Carrera> getById(@PathVariable("id") Long id) {
-        Carrera carrera = carreraService.findById(id);
-        if (carrera == null) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
-        return new ResponseEntity<>(carrera, HttpStatus.OK);
+    public ResponseEntity<Carrera> getById(@PathVariable Long id){
+        return ResponseEntity.status(200).body(carreraService.getById(id));
+
     }
 
     // 3. Registrar una nueva carrera (POST /carrera)
@@ -44,6 +42,12 @@ public class CarreraController {
     public ResponseEntity<Carrera> create(@RequestBody @Valid RequestCarreraDTO payload) {
 
         return ResponseEntity.status(200).body(carreraService.save(payload));
+    }
+
+    // S-20: Modificar carrera (PUT /carrera/{id})
+    @PutMapping("/{id}")
+    public ResponseEntity<Carrera> update(@PathVariable Long id, @Valid @RequestBody RequestCarreraDTO dto) {
+        return ResponseEntity.status(200).body(carreraService.update(id, dto));
     }
 
 

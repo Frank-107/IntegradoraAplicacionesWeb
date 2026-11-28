@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @Transactional
@@ -47,5 +48,31 @@ public class CarreraService {
 
     public void deleteById(Long id) {
         carreraRepository.deleteById(id);
+    }
+
+    @Transactional
+    public Carrera getById(Long id) {
+
+        Optional<Carrera> carreraOptional = carreraRepository.findById(id);
+
+        if(carreraOptional.isEmpty()){
+            throw new CustomBadRequestException("No existe el carrera con el id: " + id);
+        }
+
+        //Carrera carrera = carreraRepository.findById(id).orElseThrow(()->{return new CustomBadRequestException("No existe el carrera con el id: " + id);});
+
+        return carreraOptional.get();
+    }
+
+    @Transactional
+    public Carrera update(Long id, RequestCarreraDTO dto) {
+        Carrera carrera = carreraRepository.findById(id)
+                .orElseThrow(() -> new CustomBadRequestException("No existe la carrera con el id: " + id));
+
+        carrera.setNombre(dto.getNombre());
+        carrera.setClave(dto.getClave().toUpperCase());
+        carrera.setNum_Cuatrimestres(dto.getNumCuatrimestres());
+
+        return carreraRepository.save(carrera);
     }
 }
