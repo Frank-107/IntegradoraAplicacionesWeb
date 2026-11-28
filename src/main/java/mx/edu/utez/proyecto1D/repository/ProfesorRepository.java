@@ -10,4 +10,5 @@ import java.util.Optional;
 public interface ProfesorRepository extends JpaRepository<Profesor, Long> {
 
     Optional<Profesor> findFirstByUsuario_IdUsuario(Long idUsuario);
+    boolean existsByUsuario_IdUsuario(Long idUsuario);
 }

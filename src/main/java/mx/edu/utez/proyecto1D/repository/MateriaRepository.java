@@ -14,4 +14,8 @@ public interface MateriaRepository extends JpaRepository<Materia, Long> {
     boolean existsByCarrera_Id(Long id);
 
     List<Materia> findByCarrera_Id(Long id);
+
+    List<Materia> findByCuatrimestre(Short cuatrimestre);
+
+    List<Materia> findByCarrera_IdAndCuatrimestre(Long idCarrera, Short cuatrimestre);
 }
