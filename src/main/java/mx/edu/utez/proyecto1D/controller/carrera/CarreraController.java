@@ -44,7 +44,6 @@ public class CarreraController {
         return ResponseEntity.status(200).body(carreraService.save(payload));
     }
 
-    // S-20: Modificar carrera (PUT /carrera/{id})
     @PutMapping("/{id}")
     public ResponseEntity<Carrera> update(@PathVariable Long id, @Valid @RequestBody RequestCarreraDTO dto) {
         return ResponseEntity.status(200).body(carreraService.update(id, dto));
