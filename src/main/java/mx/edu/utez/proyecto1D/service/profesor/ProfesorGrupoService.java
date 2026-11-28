@@ -91,7 +91,7 @@ public class ProfesorGrupoService {
             throw new CustomBadRequestException("La materia no corresponde al cuatrimestre actual del grupo");
         }
 
-        int numUnidades = m.getNumUnidades() == null ? 0 : m.getNumUnidades();
+        int numUnidades =  m.getUnidades();
 
         // Los estudiantes en BAJA no cuentan en la lista de calificacion
         List<Estudiante> estudiantes = estudianteRepository
@@ -101,7 +101,7 @@ public class ProfesorGrupoService {
         Map<Long, Map<Integer, Double>> notas = new HashMap<>();
         if (!estudiantes.isEmpty()) {
             List<Long> ids = estudiantes.stream().map(Estudiante::getId).toList();
-            for (Calificacion c : calificacionRepository.findByEstudiante_IdInAndMateria_IdMateria(ids, idMateria)) {
+            for (Calificacion c : calificacionRepository.findByEstudiante_IdInAndMateria_Id(ids, idMateria)) {
                 notas.computeIfAbsent(c.getEstudiante().getId(), k -> new HashMap<>())
                         .put(c.getUnidad(), c.getValor());
             }

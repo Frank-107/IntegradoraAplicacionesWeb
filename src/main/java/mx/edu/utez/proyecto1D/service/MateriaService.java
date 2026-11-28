@@ -35,7 +35,7 @@ public class MateriaService {
         materia.setCarrera(carrera);
         materia.setNombre(payload.getNombre());
         materia.setCuatrimestre(payload.getCuatrimestre());
-        materia.setNumUnidades(payload.getNumUnidades());
+        materia.setUnidades(payload.getNumUnidades());
 
         return materiaRepository.save(materia);
     }

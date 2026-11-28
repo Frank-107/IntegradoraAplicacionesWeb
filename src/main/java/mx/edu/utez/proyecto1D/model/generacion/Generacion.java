@@ -18,7 +18,7 @@ import java.util.Date;
 public class Generacion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id_generacion;
+    private Long id;
 
     @Column(length = 50)
     private String nombre;
