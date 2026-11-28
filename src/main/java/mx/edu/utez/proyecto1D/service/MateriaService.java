@@ -5,9 +5,9 @@ import mx.edu.utez.proyecto1D.exception.customExceptions.CustomBadRequestExcepti
 import mx.edu.utez.proyecto1D.model.carrera.Carrera;
 import mx.edu.utez.proyecto1D.model.materia.Materia;
 import mx.edu.utez.proyecto1D.model.profesor.Profesor;
-import mx.edu.utez.proyecto1D.repository.CarreraRepository;
 import mx.edu.utez.proyecto1D.repository.MateriaRepository;
 import mx.edu.utez.proyecto1D.repository.ProfesorRepository;
+import mx.edu.utez.proyecto1D.repository.carrera.CarreraRepository;
 import org.springframework.stereotype.Service;
 
 @Service

@@ -16,6 +16,7 @@ import mx.edu.utez.proyecto1D.model.materia.Materia;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Calificacion {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

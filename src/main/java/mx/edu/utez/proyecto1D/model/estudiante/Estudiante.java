@@ -35,8 +35,9 @@ public class Estudiante {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 10)
     private EstadoEstudiante estado = EstadoEstudiante.ACTIVO;
-
     @ManyToOne
-    @JoinColumn(name = "grupo_id")
+    @JoinColumn(name = "id_grupo")
     private Grupo grupo;
+
 }
+

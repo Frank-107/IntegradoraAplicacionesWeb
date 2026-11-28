@@ -19,12 +19,12 @@ public class CarreraService {
         this.carreraRepository = carreraRepository;
     }
 
-    @Transactional(readOnly = true)
+    @Transactional()
     public List<Carrera> findAll() {
         return carreraRepository.findAll();
     }
 
-    @Transactional(readOnly = true)
+    @Transactional()
     public Carrera findById(Long id) {
         return carreraRepository.findById(id).orElse(null);
     }
