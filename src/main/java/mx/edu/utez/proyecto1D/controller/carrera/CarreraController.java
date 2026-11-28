@@ -1,5 +1,7 @@
 package mx.edu.utez.proyecto1D.controller.carrera;
 
+import jakarta.validation.Valid;
+import mx.edu.utez.proyecto1D.dto.carrera.RequestCarreraDTO;
 import mx.edu.utez.proyecto1D.model.carrera.Carrera;
 import mx.edu.utez.proyecto1D.service.carrera.CarreraService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,17 +41,11 @@ public class CarreraController {
 
     // 3. Registrar una nueva carrera (POST /carrera)
     @PostMapping
-    public ResponseEntity<Carrera> create(@RequestBody Carrera carrera) {
-        Carrera nuevaCarrera = carreraService.save(carrera);
-        return new ResponseEntity<>(nuevaCarrera, HttpStatus.CREATED);
+    public ResponseEntity<Carrera> create(@RequestBody @Valid RequestCarreraDTO payload) {
+
+        return ResponseEntity.status(200).body(carreraService.save(payload));
     }
 
-    // 4. Actualizar una carrera existente (PUT /carrera)
-    @PutMapping
-    public ResponseEntity<Carrera> update(@RequestBody Carrera carrera) {
-        Carrera carreraActualizada = carreraService.save(carrera);
-        return new ResponseEntity<>(carreraActualizada, HttpStatus.OK);
-    }
 
     // 5. Eliminar una carrera por ID (DELETE /carrera/{id})
     @DeleteMapping("/{id}")

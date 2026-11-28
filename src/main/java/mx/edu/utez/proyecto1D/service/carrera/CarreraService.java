@@ -1,6 +1,8 @@
 package mx.edu.utez.proyecto1D.service.carrera;
 
 import jakarta.transaction.Transactional;
+import mx.edu.utez.proyecto1D.dto.carrera.RequestCarreraDTO;
+import mx.edu.utez.proyecto1D.exception.customExceptions.CustomBadRequestException;
 import mx.edu.utez.proyecto1D.model.carrera.Carrera;
 import mx.edu.utez.proyecto1D.repository.carrera.CarreraRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,7 +31,17 @@ public class CarreraService {
         return carreraRepository.findById(id).orElse(null);
     }
 
-    public Carrera save(Carrera carrera) {
+    @Transactional
+    public Carrera save(RequestCarreraDTO dto) {
+        String claveLimpia = dto.getClave().trim().toUpperCase();
+        if (carreraRepository.existsByClave(claveLimpia)) {
+            throw new CustomBadRequestException("Ya existe una carrera con la clave: " + claveLimpia);
+        }
+
+        Carrera carrera = new Carrera();
+        carrera.setNombre(dto.getNombre().trim());
+        carrera.setClave(claveLimpia);
+        carrera.setNum_Cuatrimestres(dto.getNumCuatrimestres());
         return carreraRepository.save(carrera);
     }
 
