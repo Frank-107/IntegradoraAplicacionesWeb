@@ -23,6 +23,6 @@ public class Usuario {
     @Column(nullable = false,length = 15)
     private String contrasena;
     @Column(nullable = false)
-    private EstadoUsuario estado;
+    private EstadoEstudiante estado;
 
 }
