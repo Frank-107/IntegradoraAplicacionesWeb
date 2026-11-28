@@ -32,4 +32,8 @@ public class Estudiante {
     @Column(nullable = false)
     private boolean estado = true;
 
+    @ManyToOne
+    @JoinColumn(name = "id_grupo")
+    private Grupo grupo;
+
 }
