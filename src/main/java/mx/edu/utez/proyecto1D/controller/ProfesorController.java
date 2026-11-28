@@ -2,16 +2,17 @@ package mx.edu.utez.proyecto1D.controller;
 
 import jakarta.validation.Valid;
 import mx.edu.utez.proyecto1D.dto.RequestProfesorDTO;
+import mx.edu.utez.proyecto1D.dto.UpdateProfesorDTO;
 import mx.edu.utez.proyecto1D.model.profesor.Profesor;
 import mx.edu.utez.proyecto1D.service.ProfesorService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
+@CrossOrigin("*")
 @RequestMapping("/api/profesores")
 public class ProfesorController {
 
@@ -24,5 +25,20 @@ public class ProfesorController {
     @PostMapping
     public ResponseEntity<Profesor> addProfesor(@Valid @RequestBody RequestProfesorDTO payload) {
         return new ResponseEntity<>(profesorService.addProfesor(payload), HttpStatus.CREATED);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Profesor>> getAll() {
+        return ResponseEntity.ok(profesorService.findAll());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Profesor> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(profesorService.getById(id));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Profesor> update(@PathVariable Long id, @Valid @RequestBody UpdateProfesorDTO payload) {
+        return ResponseEntity.ok(profesorService.update(id, payload));
     }
 }
