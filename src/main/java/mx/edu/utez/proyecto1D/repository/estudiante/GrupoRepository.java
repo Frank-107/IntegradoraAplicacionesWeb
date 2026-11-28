@@ -10,6 +10,21 @@ import java.util.List;
 
 public interface GrupoRepository extends JpaRepository<Grupo, Long> {
 
+    // S-37: grupos cuyo cuatrimestre actual esta en la lista
     @Query("select g from Grupo g where g.cuatrimestre_actual in :cuatrimestres")
     List<Grupo> buscarPorCuatrimestres(@Param("cuatrimestres") Collection<Integer> cuatrimestres);
+
+    // Grupos de una generacion
+    @Query("select g from Grupo g where g.id_generacion = :idGeneracion order by g.cuatrimestre_actual, g.letra")
+    List<Grupo> buscarPorGeneracion(@Param("idGeneracion") Long idGeneracion);
+
+    // No repetir letra dentro de la misma generacion (al crear)
+    @Query("select count(g) > 0 from Grupo g where g.id_generacion = :idGeneracion and g.letra = :letra")
+    boolean existeLetraEnGeneracion(@Param("idGeneracion") Long idGeneracion, @Param("letra") char letra);
+
+    // Lo mismo, ignorando el propio grupo (al modificar)
+    @Query("select count(g) > 0 from Grupo g where g.id_generacion = :idGeneracion and g.letra = :letra and g.id <> :id")
+    boolean existeLetraEnGeneracionExcepto(@Param("idGeneracion") Long idGeneracion,
+                                           @Param("letra") char letra,
+                                           @Param("id") Long id);
 }
