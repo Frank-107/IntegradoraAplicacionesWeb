@@ -14,4 +14,6 @@ public interface EstudianteRepository extends JpaRepository<Estudiante, Long> {
     boolean existsByMatriculaAndIdNot(String matricula, Long id);
 
     List<Estudiante> findByGrupoIdAndEstadoNotOrderByApellidoPaternoAscNombreAsc(Long grupoId, EstadoEstudiante estado);
+
+    List<Estudiante> findByGrupoIdOrderByApellidoPaternoAscNombreAsc(Long grupoId);
 }

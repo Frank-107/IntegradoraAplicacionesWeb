@@ -12,4 +12,19 @@ public interface GrupoRepository extends JpaRepository<Grupo, Long> {
 
     @Query("select g from Grupo g where g.cuatrimestre_actual in :cuatrimestres")
     List<Grupo> buscarPorCuatrimestres(@Param("cuatrimestres") Collection<Integer> cuatrimestres);
+
+    @Query("select count(g) > 0 from Grupo g where g.id_generacion = :idGeneracion")
+    boolean existsByGeneracion(@Param("idGeneracion") Long idGeneracion);
+
+    @Query("select count(g) > 0 from Grupo g where g.id_generacion = :idGeneracion and g.letra = :letra")
+    boolean existsByGeneracionAndLetra(@Param("idGeneracion") Long idGeneracion, @Param("letra") char letra);
+
+    @Query("""
+            select g from Grupo g
+            where (:idGeneracion is null or g.id_generacion = :idGeneracion)
+              and (:idCarrera is null or g.id_generacion in
+                    (select ge.id_generacion from Generacion ge where ge.carrera.id = :idCarrera))
+            order by g.id_generacion, g.letra
+            """)
+    List<Grupo> filtrar(@Param("idGeneracion") Long idGeneracion, @Param("idCarrera") Long idCarrera);
 }
