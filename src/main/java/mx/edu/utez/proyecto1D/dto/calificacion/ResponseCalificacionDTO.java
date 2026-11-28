@@ -6,6 +6,6 @@ public record ResponseCalificacionDTO(Long id, Long idEstudiante, Long idMateria
 
     public static ResponseCalificacionDTO from(Calificacion c) {
         return new ResponseCalificacionDTO(c.getId(), c.getEstudiante().getId(),
-                c.getMateria().getIdMateria(), c.getUnidad(), c.getValor());
+                c.getMateria().getId(), c.getUnidad(), c.getValor());
     }
 }

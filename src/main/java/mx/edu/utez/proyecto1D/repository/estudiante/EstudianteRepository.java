@@ -13,6 +13,7 @@ public interface EstudianteRepository extends JpaRepository<Estudiante, Long>, J
     Optional<Estudiante> findByMatricula(String matricula);
 
     boolean existsByMatriculaAndIdNot(String matricula, Long id);
+    boolean existsByGrupoId(Long grupoId);
 
     List<Estudiante> findByGrupoIdAndEstadoNotOrderByApellidoPaternoAscNombreAsc(Long grupoId, EstadoEstudiante estado);
 
