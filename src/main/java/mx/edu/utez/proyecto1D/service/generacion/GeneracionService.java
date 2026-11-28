@@ -18,12 +18,12 @@ public class GeneracionService {
         this.generacionRepository = generacionRepository;
     }
 
-    @Transactional(readOnly = true)
+    @Transactional()
     public List<Generacion> findAll() {
-        return generacionRepository.finalize();
+        return generacionRepository.findAll();
     }
 
-    @Transactional(readOnly = true)
+    @Transactional()
     public Generacion findById(Long id) {
         return generacionRepository.findById(id).orElse(null);
     }
