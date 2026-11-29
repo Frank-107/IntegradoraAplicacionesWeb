@@ -1,6 +1,7 @@
 package mx.edu.utez.proyecto1D.controller.carrera;
 
 import jakarta.validation.Valid;
+import mx.edu.utez.proyecto1D.dto.carrera.PlanEstudiosDTO;
 import mx.edu.utez.proyecto1D.dto.carrera.RequestCarreraDTO;
 import mx.edu.utez.proyecto1D.model.carrera.Carrera;
 import mx.edu.utez.proyecto1D.service.carrera.CarreraService;
@@ -53,12 +54,15 @@ public class CarreraController {
     }
 
 
-    // 5. Eliminar una carrera por ID (DELETE /carrera/{id})
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable("id") Long id) {
-        carreraService.deleteById(id);
-        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    public ResponseEntity<String> delete(@PathVariable Long id) {
+        carreraService.delete(id);
+        return ResponseEntity.status(200).body("Carrera eliminada correctamente");
     }
 
+    @GetMapping("/{id}/plan")
+    public ResponseEntity<PlanEstudiosDTO> getPlanEstudios(@PathVariable Long id) {
+        return ResponseEntity.status(200).body(carreraService.consultarPlanEstudios(id));
+    }
 
 }

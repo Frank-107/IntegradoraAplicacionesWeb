@@ -83,7 +83,7 @@ public class CalificacionService {
         }
 
         // 2. Unidad entre 1 y num_unidades
-        int numUnidades = m.getNumUnidades() == null ? 0 : m.getNumUnidades();
+        int numUnidades = m.getUnidades();
         if (unidad == null || unidad < 1 || unidad > numUnidades) {
             throw new CustomBadRequestException("La unidad debe estar entre 1 y " + numUnidades);
         }
@@ -115,7 +115,7 @@ public class CalificacionService {
 
         // Si ya existe se actualiza; si no, se crea
         Calificacion c = calificacionRepository
-                .findByEstudiante_IdAndMateria_IdMateriaAndUnidad(idEstudiante, idMateria, unidad)
+                .findByEstudiante_IdAndMateria_IdAndUnidad(idEstudiante, idMateria, unidad)
                 .orElseGet(() -> {
                     Calificacion nueva = new Calificacion();
                     nueva.setEstudiante(e);

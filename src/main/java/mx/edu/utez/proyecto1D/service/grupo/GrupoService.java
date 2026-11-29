@@ -7,6 +7,7 @@ import mx.edu.utez.proyecto1D.dto.grupo.ResponseGrupoDetalleDTO;
 import mx.edu.utez.proyecto1D.exception.customExceptions.CustomBadRequestException;
 import mx.edu.utez.proyecto1D.exception.customExceptions.CustomNotFoundException;
 import mx.edu.utez.proyecto1D.model.estudiante.Grupo;
+import mx.edu.utez.proyecto1D.model.generacion.Generacion;
 import mx.edu.utez.proyecto1D.repository.estudiante.EstudianteRepository;
 import mx.edu.utez.proyecto1D.repository.estudiante.GrupoRepository;
 import mx.edu.utez.proyecto1D.repository.generacion.GeneracionRepository;
@@ -30,18 +31,42 @@ public class GrupoService {
         this.estudianteRepository = estudianteRepository;
     }
 
+    // ---------- de dev ----------
+    @Transactional(readOnly = true)
+    public List<ResponseGrupoDTO> findAll() {
+        return grupoRepository.findAll().stream().map(ResponseGrupoDTO::from).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public ResponseGrupoDTO findById(Long id) {
+        return ResponseGrupoDTO.from(buscar(id));
+    }
+
+    @Transactional(readOnly = true)
+    public List<ResponseGrupoDTO> findByGeneracion(Long idGeneracion) {
+        buscarGeneracion(idGeneracion);
+        return grupoRepository.buscarPorGeneracion(idGeneracion).stream().map(ResponseGrupoDTO::from).toList();
+    }
+
+    @Transactional
+    public void eliminar(Long id) {
+        Grupo g = buscar(id);
+        if (estudianteRepository.existsByGrupoId(id)) {
+            throw new CustomBadRequestException("No se puede eliminar el grupo porque tiene estudiantes asignados");
+        }
+        grupoRepository.delete(g);
+    }
+
+    // ---------- de ivn ----------
     // S-33
     @Transactional
     public ResponseGrupoDTO crear(RequestGrupoDTO payload) {
         Long idGeneracion = payload.getIdGeneracion();
-        if (!generacionRepository.existsById(idGeneracion)) {
-            throw new CustomNotFoundException("La Generación con id " + idGeneracion + " no existe");
-        }
+        buscarGeneracion(idGeneracion);
 
         char letra = normalizar(payload.getLetra());
-        if (grupoRepository.existsByGeneracionAndLetra(idGeneracion, letra)) {
-            throw new CustomBadRequestException(
-                    "Ya existe el grupo " + letra + " en la generación " + idGeneracion);
+        if (grupoRepository.existeLetraEnGeneracion(idGeneracion, letra)) {
+            throw new CustomBadRequestException("Ya existe el grupo " + letra + " en la generacion " + idGeneracion);
         }
 
         Grupo g = new Grupo();
@@ -74,19 +99,24 @@ public class GrupoService {
         Grupo g = buscar(id);
 
         char nuevaLetra = normalizar(payload.getLetra());
-        if (nuevaLetra != g.getLetra()
-                && grupoRepository.existsByGeneracionAndLetra(g.getId_generacion(), nuevaLetra)) {
+        if (grupoRepository.existeLetraEnGeneracionExcepto(g.getId_generacion(), nuevaLetra, id)) {
             throw new CustomBadRequestException(
-                    "Ya existe el grupo " + nuevaLetra + " en la generación " + g.getId_generacion());
+                    "Ya existe el grupo " + nuevaLetra + " en la generacion " + g.getId_generacion());
         }
 
         g.setLetra(nuevaLetra); // el cuatrimestre no se toca aquí
         return ResponseGrupoDTO.from(grupoRepository.save(g));
     }
 
+    // ---------- helpers ----------
     private Grupo buscar(Long id) {
         return grupoRepository.findById(id)
                 .orElseThrow(() -> new CustomNotFoundException("El Grupo con id " + id + " no existe"));
+    }
+
+    private Generacion buscarGeneracion(Long id) {
+        return generacionRepository.findById(id)
+                .orElseThrow(() -> new CustomNotFoundException("La Generacion con id " + id + " no existe"));
     }
 
     private char normalizar(String letra) {

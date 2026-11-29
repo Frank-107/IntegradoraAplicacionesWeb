@@ -10,4 +10,12 @@ import java.util.List;
 public interface MateriaRepository extends JpaRepository<Materia, Long> {
 
     List<Materia> findByProfesor_IdProfesor(Long idProfesor);
+
+    boolean existsByCarrera_Id(Long id);
+
+    List<Materia> findByCarrera_Id(Long id);
+
+    List<Materia> findByCuatrimestre(Short cuatrimestre);
+
+    List<Materia> findByCarrera_IdAndCuatrimestre(Long idCarrera, Short cuatrimestre);
 }
