@@ -19,16 +19,16 @@ import java.util.List;
 public class Carrera {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id_carrera;
+    private Long id;
 
     @Column(length = 50)
     private String nombre;
 
     @Column(length = 30)
-    private Character clave;
+    private String clave;
 
     @Column(length = 2)
-    private Integer num_Cuatrimestre;
+    private Integer num_Cuatrimestres;
 
 
 

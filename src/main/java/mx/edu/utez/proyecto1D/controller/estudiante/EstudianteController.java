@@ -2,10 +2,12 @@ package mx.edu.utez.proyecto1D.controller.estudiante;
 
 import jakarta.validation.Valid;
 import mx.edu.utez.proyecto1D.dto.estudiante.*;
-import mx.edu.utez.proyecto1D.model.estudiante.Estudiante;
+import mx.edu.utez.proyecto1D.model.estudiante.EstadoEstudiante;
 import mx.edu.utez.proyecto1D.service.estudiante.EstudianteService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @CrossOrigin({"*"})
@@ -17,41 +19,49 @@ public class EstudianteController {
         this.estudianteService = estudianteService;
     }
 
-    @PostMapping("/add")
-    public ResponseEntity<Estudiante> addEstudiante(@RequestBody @Valid RequestEstudianteDTO payload) {
+    @PostMapping
+    public ResponseEntity<ResponseEstudianteDTO> addEstudiante(@RequestBody @Valid RequestEstudianteDTO payload) {
         return ResponseEntity.status(201).body(estudianteService.addEstudiante(payload));
     }
 
-    // S-09
+    @GetMapping
+    public ResponseEntity<List<ResponseEstudianteDTO>> listar(@RequestParam(required = false) Long idGrupo,
+                                                              @RequestParam(required = false) Long idGeneracion,
+                                                              @RequestParam(required = false) Long idCarrera,
+                                                              @RequestParam(required = false) EstadoEstudiante estado) {
+        return ResponseEntity.ok(estudianteService.listar(idGrupo, idGeneracion, idCarrera, estado));
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<ResponseEstudianteDTO> getById(@PathVariable Long id) {
         return ResponseEntity.ok(estudianteService.getById(id));
     }
 
-    // S-09
     @GetMapping("/matricula/{matricula}")
     public ResponseEntity<ResponseEstudianteDTO> getByMatricula(@PathVariable String matricula) {
         return ResponseEntity.ok(estudianteService.getByMatricula(matricula));
     }
 
-    // S-10
     @PutMapping("/{id}")
     public ResponseEntity<ResponseEstudianteDTO> modificar(@PathVariable Long id,
                                                            @RequestBody @Valid RequestModificarEstudianteDTO payload) {
         return ResponseEntity.ok(estudianteService.modificar(id, payload));
     }
 
-    // S-11
     @PatchMapping("/{id}/estado")
     public ResponseEntity<ResponseEstudianteDTO> cambiarEstado(@PathVariable Long id,
                                                                @RequestBody @Valid RequestCambiarEstadoDTO payload) {
         return ResponseEntity.ok(estudianteService.cambiarEstado(id, payload.getEstado()));
     }
 
-    // S-12
     @PatchMapping("/{id}/grupo")
     public ResponseEntity<ResponseEstudianteDTO> cambiarGrupo(@PathVariable Long id,
                                                               @RequestBody @Valid RequestCambiarGrupoDTO payload) {
         return ResponseEntity.ok(estudianteService.cambiarGrupo(id, payload.getIdGrupo()));
+    }
+
+    @GetMapping("/{id}/historial")
+    public ResponseEntity<ResponseHistorialAcademicoDTO> consultarHistorial(@PathVariable Long id) {
+        return ResponseEntity.ok(estudianteService.consultarHistorial(id));
     }
 }

@@ -1,14 +1,15 @@
 package mx.edu.utez.proyecto1D.controller.generacion;
 
-import mx.edu.utez.proyecto1D.model.generacion.Generacion;
+import jakarta.validation.Valid;
+import mx.edu.utez.proyecto1D.dto.generacion.RequestGeneracionDTO;
+import mx.edu.utez.proyecto1D.dto.generacion.RequestModificarGeneracionDTO;
+import mx.edu.utez.proyecto1D.dto.generacion.ResponseGeneracionDTO;
 import mx.edu.utez.proyecto1D.service.generacion.GeneracionService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+import java.util.Map;
 
 @RestController
 @CrossOrigin("*")
@@ -17,41 +18,39 @@ public class GeneracionController {
 
     private final GeneracionService generacionService;
 
-    @Autowired
     public GeneracionController(GeneracionService generacionService) {
         this.generacionService = generacionService;
     }
 
-    @GetMapping
-    public ResponseEntity<List<Generacion>> getAll() {
-        List<Generacion> generaciones = generacionService.findAll();
-        return new ResponseEntity<>(generaciones, HttpStatus.OK);
-    }
-
-    @GetMapping("/{id}")
-    public ResponseEntity<Generacion> getById(@PathVariable("id") Long id) {
-        Generacion generacion = generacionService.findById(id);
-        if (generacion == null) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
-        return new ResponseEntity<>(generacion, HttpStatus.OK);
-    }
-
+    // S-28
     @PostMapping
-    public ResponseEntity<Generacion> create(@RequestBody Generacion generacion) {
-        Generacion nuevaGeneracion = generacionService.save(generacion);
-        return new ResponseEntity<>(nuevaGeneracion, HttpStatus.CREATED);
+    public ResponseEntity<ResponseGeneracionDTO> crear(@RequestBody @Valid RequestGeneracionDTO payload) {
+        return ResponseEntity.status(201).body(generacionService.crear(payload));
     }
 
-    @PutMapping
-    public ResponseEntity<Generacion> update(@RequestBody Generacion generacion) {
-        Generacion generacionActualizada = generacionService.save(generacion);
-        return new ResponseEntity<>(generacionActualizada, HttpStatus.OK);
+    // S-29
+    @GetMapping
+    public ResponseEntity<List<ResponseGeneracionDTO>> listar(@RequestParam(required = false) Long carreraId) {
+        return ResponseEntity.ok(generacionService.listar(carreraId));
     }
 
+    // S-30
+    @GetMapping("/{id}")
+    public ResponseEntity<ResponseGeneracionDTO> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(generacionService.getById(id));
+    }
+
+    // S-31
+    @PutMapping("/{id}")
+    public ResponseEntity<ResponseGeneracionDTO> modificar(@PathVariable Long id,
+                                                           @RequestBody @Valid RequestModificarGeneracionDTO payload) {
+        return ResponseEntity.ok(generacionService.modificar(id, payload));
+    }
+
+    // S-32
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable("id") Long id) {
-        generacionService.deleteById(id);
-        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    public ResponseEntity<Map<String, String>> eliminar(@PathVariable Long id) {
+        generacionService.eliminar(id);
+        return ResponseEntity.ok(Map.of("mensaje", "Generación eliminada correctamente"));
     }
 }

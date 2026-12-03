@@ -1,14 +1,18 @@
 package mx.edu.utez.proyecto1D.model.usuario;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "Usuario")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Usuario {
 
     @Id
@@ -16,13 +20,18 @@ public class Usuario {
     @Column(name = "Id_Usuario")
     private Long idUsuario;
 
-    public Usuario() {}
+    @Column(name = "Correo", length = 100, nullable = false, unique = true)
+    private String correo;
 
-    public Long getIdUsuario() {
-        return idUsuario;
-    }
+    @JsonIgnore
+    @Column(name = "Contrasena", length = 100, nullable = false)
+    private String contrasena;
 
-    public void setIdUsuario(Long idUsuario) {
-        this.idUsuario = idUsuario;
-    }
+    @Enumerated(EnumType.STRING)
+    @Column(name = "Rol", length = 20, nullable = false)
+    private RolUsuario rol;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "Estado", length = 10, nullable = false)
+    private EstadoUsuario estado = EstadoUsuario.ACTIVO;
 }
