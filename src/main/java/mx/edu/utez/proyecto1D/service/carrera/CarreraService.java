@@ -6,7 +6,7 @@ import mx.edu.utez.proyecto1D.dto.carrera.RequestCarreraDTO;
 import mx.edu.utez.proyecto1D.exception.customExceptions.CustomBadRequestException;
 import mx.edu.utez.proyecto1D.model.carrera.Carrera;
 import mx.edu.utez.proyecto1D.model.materia.Materia;
-import mx.edu.utez.proyecto1D.repository.MateriaRepository;
+import mx.edu.utez.proyecto1D.repository.materia.MateriaRepository;
 import mx.edu.utez.proyecto1D.repository.carrera.CarreraRepository;
 import mx.edu.utez.proyecto1D.repository.generacion.GeneracionRepository;
 import org.springframework.beans.factory.annotation.Autowired;

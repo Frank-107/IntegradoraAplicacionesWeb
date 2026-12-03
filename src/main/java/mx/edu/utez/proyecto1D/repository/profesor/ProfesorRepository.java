@@ -1,4 +1,4 @@
-package mx.edu.utez.proyecto1D.repository;
+package mx.edu.utez.proyecto1D.repository.profesor;
 
 import mx.edu.utez.proyecto1D.model.profesor.Profesor;
 import org.springframework.data.jpa.repository.JpaRepository;

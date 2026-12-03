@@ -59,4 +59,9 @@ public class EstudianteController {
                                                               @RequestBody @Valid RequestCambiarGrupoDTO payload) {
         return ResponseEntity.ok(estudianteService.cambiarGrupo(id, payload.getIdGrupo()));
     }
+
+    @GetMapping("/{id}/historial")
+    public ResponseEntity<ResponseHistorialAcademicoDTO> consultarHistorial(@PathVariable Long id) {
+        return ResponseEntity.ok(estudianteService.consultarHistorial(id));
+    }
 }

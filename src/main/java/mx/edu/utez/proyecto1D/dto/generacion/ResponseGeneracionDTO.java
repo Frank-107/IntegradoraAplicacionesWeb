@@ -16,7 +16,7 @@ public record ResponseGeneracionDTO(Long id, String nombre, Date fechaInicio, Ca
 
     public static ResponseGeneracionDTO from(Generacion g) {
         if (g == null) return null;
-        return new ResponseGeneracionDTO(g.getId_generacion(), g.getNombre(), g.getFehca_inicio(),
+        return new ResponseGeneracionDTO(g.getId(), g.getNombre(), g.getFehca_inicio(),
                 CarreraInfo.from(g.getCarrera()));
     }
 }

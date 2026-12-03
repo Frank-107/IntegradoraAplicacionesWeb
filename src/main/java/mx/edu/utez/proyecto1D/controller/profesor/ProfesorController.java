@@ -1,10 +1,10 @@
-package mx.edu.utez.proyecto1D.controller;
+package mx.edu.utez.proyecto1D.controller.profesor;
 
 import jakarta.validation.Valid;
 import mx.edu.utez.proyecto1D.dto.RequestProfesorDTO;
 import mx.edu.utez.proyecto1D.dto.UpdateProfesorDTO;
 import mx.edu.utez.proyecto1D.model.profesor.Profesor;
-import mx.edu.utez.proyecto1D.service.ProfesorService;
+import mx.edu.utez.proyecto1D.service.profesor.ProfesorService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

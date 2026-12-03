@@ -13,5 +13,9 @@ public interface CalificacionRepository extends JpaRepository<Calificacion, Long
 
     List<Calificacion> findByEstudiante_IdInAndMateria_Id(Collection<Long> idsEstudiantes, Long idMateria);
 
+    List<Calificacion> findByEstudiante_Id(Long idEstudiante);
+
+    long countByEstudiante_IdInAndMateria_IdIn(Collection<Long> idsEstudiantes, Collection<Long> idsMaterias);
+
     boolean existsByMateria_Id(Long idMateria);
 }

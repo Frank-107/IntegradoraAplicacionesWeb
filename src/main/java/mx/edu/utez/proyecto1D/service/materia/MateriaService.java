@@ -1,4 +1,4 @@
-package mx.edu.utez.proyecto1D.service;
+package mx.edu.utez.proyecto1D.service.materia;
 
 import jakarta.transaction.Transactional;
 import mx.edu.utez.proyecto1D.dto.RequestMateriaDTO;
@@ -8,8 +8,8 @@ import mx.edu.utez.proyecto1D.exception.customExceptions.CustomNotFoundException
 import mx.edu.utez.proyecto1D.model.carrera.Carrera;
 import mx.edu.utez.proyecto1D.model.materia.Materia;
 import mx.edu.utez.proyecto1D.model.profesor.Profesor;
-import mx.edu.utez.proyecto1D.repository.MateriaRepository;
-import mx.edu.utez.proyecto1D.repository.ProfesorRepository;
+import mx.edu.utez.proyecto1D.repository.materia.MateriaRepository;
+import mx.edu.utez.proyecto1D.repository.profesor.ProfesorRepository;
 import mx.edu.utez.proyecto1D.repository.calificacion.CalificacionRepository;
 import mx.edu.utez.proyecto1D.repository.carrera.CarreraRepository;
 import org.springframework.stereotype.Service;
@@ -99,5 +99,16 @@ public class MateriaService {
         }
 
         materiaRepository.delete(materia);
+    }
+
+    public Materia cambiarProfesor(Long idMateria, Long idProfesor) {
+        Materia materia = materiaRepository.findById(idMateria)
+                .orElseThrow(() -> new CustomNotFoundException("La Materia con id " + idMateria + " no existe"));
+
+        Profesor profesor = profesorRepository.findById(idProfesor)
+                .orElseThrow(() -> new CustomNotFoundException("El Profesor con id " + idProfesor + " no existe"));
+
+        materia.setProfesor(profesor);
+        return materiaRepository.save(materia);
     }
 }

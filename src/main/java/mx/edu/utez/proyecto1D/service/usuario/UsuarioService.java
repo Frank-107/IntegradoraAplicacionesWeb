@@ -9,7 +9,7 @@ import mx.edu.utez.proyecto1D.exception.customExceptions.CustomNotFoundException
 import mx.edu.utez.proyecto1D.model.usuario.EstadoUsuario;
 import mx.edu.utez.proyecto1D.model.usuario.RolUsuario;
 import mx.edu.utez.proyecto1D.model.usuario.Usuario;
-import mx.edu.utez.proyecto1D.repository.UsuarioRepository;
+import mx.edu.utez.proyecto1D.repository.usuario.UsuarioRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.crypto.password.PasswordEncoder;

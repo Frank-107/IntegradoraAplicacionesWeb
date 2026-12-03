@@ -1,4 +1,4 @@
-package mx.edu.utez.proyecto1D.exception;
+package mx.edu.utez.proyecto1D.exception.errorhandler;
 
 import mx.edu.utez.proyecto1D.exception.customExceptions.CustomBadRequestException;
 import mx.edu.utez.proyecto1D.exception.customExceptions.CustomNotFoundException;

@@ -1,4 +1,4 @@
-package mx.edu.utez.proyecto1D.repository;
+package mx.edu.utez.proyecto1D.repository.materia;
 
 import mx.edu.utez.proyecto1D.model.materia.Materia;
 import org.springframework.data.jpa.repository.JpaRepository;

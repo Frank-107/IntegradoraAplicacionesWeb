@@ -1,10 +1,11 @@
-package mx.edu.utez.proyecto1D.controller;
+package mx.edu.utez.proyecto1D.controller.materia;
 
 import jakarta.validation.Valid;
 import mx.edu.utez.proyecto1D.dto.RequestMateriaDTO;
 import mx.edu.utez.proyecto1D.dto.UpdateMateriaDTO;
+import mx.edu.utez.proyecto1D.dto.materia.RequestCambiarProfesorMateriaDTO;
 import mx.edu.utez.proyecto1D.model.materia.Materia;
-import mx.edu.utez.proyecto1D.service.MateriaService;
+import mx.edu.utez.proyecto1D.service.materia.MateriaService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -48,5 +49,11 @@ public class MateriaController {
     public ResponseEntity<String> delete(@PathVariable Long id) {
         materiaService.delete(id);
         return ResponseEntity.ok("Materia eliminada correctamente");
+    }
+
+    @PatchMapping("/{id}/profesor")
+    public ResponseEntity<Materia> cambiarProfesor(@PathVariable Long id,
+                                                   @RequestBody @Valid RequestCambiarProfesorMateriaDTO payload) {
+        return ResponseEntity.ok(materiaService.cambiarProfesor(id, payload.getIdProfesor()));
     }
 }
