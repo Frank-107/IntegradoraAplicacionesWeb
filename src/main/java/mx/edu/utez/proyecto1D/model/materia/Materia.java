@@ -25,8 +25,7 @@ public class Materia {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "Id_materia")
-    private Long idMateria;
+    private Long id;
 
     @ManyToOne
     @JoinColumn(name = "Profesor_Id_Profesor", nullable = false)
@@ -43,6 +42,8 @@ public class Materia {
     private Short cuatrimestre;
 
     @Column(name = "Num_unidades")
-    private Short numUnidades;
+    private int Unidades;
+
+
 }
 

@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import mx.edu.utez.proyecto1D.model.usuario.Usuario;
 
 @Table(name = "estudiante")
 @Entity
@@ -38,6 +39,10 @@ public class Estudiante {
     @ManyToOne
     @JoinColumn(name = "id_grupo")
     private Grupo grupo;
+
+    @OneToOne
+    @JoinColumn(name = "id_usuario", unique = true)
+    private Usuario usuario;
 
 }
 
